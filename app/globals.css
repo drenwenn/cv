@@ -1,38 +1,86 @@
 @import "tailwindcss";
 
-/* Palette : contrastes vérifiés (WCAG AA minimum, AAA pour le texte courant). */
+/* Style repris du portfolio (gauthierdemassary.me) : fond holographique, grande carte grise arrondie,
+   titres en dégradé ardoise, petits sur-titres en capitales espacées.
+   Le fond holographique est dessiné en dégradés CSS (0 image, 0 vidéo, 0 requête).
+   Contrastes vérifiés : 5,2:1 minimum (WCAG AA), en clair comme en sombre. */
 :root {
-  --background: #fdfaf7;
-  --foreground: #2a2320;
-  --muted: #5f4f47;
-  --accent: #93492b;
-  --soft: #f5e8de;
+  --card: #f2f2f2;
+  --foreground: #111827;
+  --muted: #4b5563;
+  --subtle: #5f6672;
+  --accent: #6d28d9;
+  --line: #dcdce0;
+  --titre-1: #1e293b;
+  --titre-2: #334155;
+  --fond:
+    radial-gradient(at 12% 18%, #c4b5fd 0, transparent 50%),
+    radial-gradient(at 88% 8%, #f9a8d4 0, transparent 50%),
+    radial-gradient(at 82% 88%, #93c5fd 0, transparent 55%),
+    radial-gradient(at 8% 92%, #f0abfc 0, transparent 50%),
+    radial-gradient(at 50% 50%, #fbcfe8 0, transparent 60%),
+    linear-gradient(135deg, #ddd6fe, #fbcfe8 50%, #bfdbfe);
 }
 
 /* Mode sombre automatique selon le réglage du système (moins d'énergie sur écran OLED). */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1b1715;
-    --foreground: #f2ece7;
-    --muted: #c9bab1;
-    --accent: #f2a983;
-    --soft: #2c2420;
+    --card: #18181b;
+    --foreground: #f4f4f5;
+    --muted: #c4c4cc;
+    --subtle: #a1a1aa;
+    --accent: #c4b5fd;
+    --line: #3f3f46;
+    --titre-1: #f8fafc;
+    --titre-2: #cbd5e1;
+    --fond:
+      radial-gradient(at 15% 15%, #3b0764 0, transparent 45%),
+      radial-gradient(at 85% 10%, #500724 0, transparent 45%),
+      radial-gradient(at 80% 85%, #172554 0, transparent 50%),
+      linear-gradient(135deg, #1e1b4b, #09090b);
   }
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-accent: var(--accent);
-  --color-soft: var(--soft);
+  --color-line: var(--line);
 }
 
+html {
+  min-height: 100%;
+  background: var(--fond);
+  background-attachment: fixed;
+}
+
+/* La page elle-même est la carte : aucun élément HTML en plus. */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
+  max-width: 68rem;
+  margin: 2rem auto;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  color: var(--muted);
+  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.7;
+}
+
+@media (max-width: 40rem) {
+  body {
+    margin: 0.75rem;
+    border-radius: 24px;
+  }
+}
+
+/* Titres en dégradé ardoise, comme sur le portfolio. */
+.titre {
+  background: linear-gradient(135deg, var(--titre-1), var(--titre-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 a {

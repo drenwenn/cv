@@ -12,14 +12,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className="h-full antialiased">
       <head>
-        {/* Feuille d'impression dédiée (bonne pratique RWEB_0031) : en clair, sans fonds ni bande colorée. */}
+        {/* Feuille d'impression dédiée (bonne pratique RWEB_0031) : texte sombre sur blanc,
+            sans fond holographique, carte ni dégradés (les navigateurs n'impriment pas les fonds). */}
         <style media="print">
           {
-            "html:root{--background:#fff;--foreground:#2a2320;--muted:#5f4f47;--accent:#93492b;--soft:#fff}body{border:0}"
+            "html:root{--card:#fff;--foreground:#111827;--muted:#4b5563;--subtle:#5f6672;--accent:#6d28d9;--line:#dcdce0}html{background:none}body{margin:0;max-width:none;box-shadow:none;border-radius:0}.titre{background:none;color:#1e293b}"
           }
         </style>
       </head>
-      <body className="min-h-full border-t-8 border-accent">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
