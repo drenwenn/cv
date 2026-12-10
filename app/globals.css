@@ -20,17 +20,6 @@
   }
 }
 
-/* Impression : toujours en clair, sans fonds colorés. */
-@media print {
-  :root {
-    --background: #fff;
-    --foreground: #2a2320;
-    --muted: #5f4f47;
-    --accent: #93492b;
-    --soft: #fff;
-  }
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

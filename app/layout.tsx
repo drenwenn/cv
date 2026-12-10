@@ -11,7 +11,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className="h-full antialiased">
-      <body className="min-h-full border-t-8 border-accent print:border-0">{children}</body>
+      <head>
+        {/* Feuille d'impression dédiée (bonne pratique RWEB_0031) : en clair, sans fonds ni bande colorée. */}
+        <style media="print">
+          {
+            "html:root{--background:#fff;--foreground:#2a2320;--muted:#5f4f47;--accent:#93492b;--soft:#fff}body{border:0}"
+          }
+        </style>
+      </head>
+      <body className="min-h-full border-t-8 border-accent">{children}</body>
     </html>
   );
 }
